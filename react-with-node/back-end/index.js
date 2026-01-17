@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import usersCollection from "./data-base/collections/user.js";
 import { ObjectId } from "mongodb";
+import cors from 'cors'
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,6 +15,8 @@ app.set('view engine', 'ejs');
 // parse form data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+// adding cors
+app.use(cors())
 
 // serve form
 app.get("/", (req, res) => {
@@ -46,7 +49,8 @@ app.get("/users", async (req, res) => {
     const users = await collection.find().toArray();
 
     // render profile page using EJS
-    res.render("profile", { users });
+    res.send(users);
+    // res.render("profile", { users });
 
   } catch (err) {
     console.error(err);
