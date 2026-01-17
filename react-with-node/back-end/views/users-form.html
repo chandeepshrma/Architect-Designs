@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>User Form</title>
+</head>
+
+<body>
+
+  <h2>User Registration Form</h2>
+
+  <form action="/user" method="POST">
+
+    <label>Name:</label><br>
+    <input type="text" name="name" required />
+    <br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required />
+    <br><br>
+
+    <label>Phone:</label><br>
+    <input type="tel" name="phone" required />
+    <br><br>
+
+    <label>City:</label><br>
+    <input type="text" name="city" required />
+    <br><br>
+
+    <label>Skills:</label><br>
+    <input type="checkbox" name="skills" value="HTML"> HTML<br>
+    <input type="checkbox" name="skills" value="CSS"> CSS<br>
+    <input type="checkbox" name="skills" value="JavaScript"> JavaScript<br>
+    <input type="checkbox" name="skills" value="Nodejs"> Node.js<br>
+    <input type="checkbox" name="skills" value="MongoDB"> MongoDB<br>
+    <br>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+
+</html>

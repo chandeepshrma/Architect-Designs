@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users</title>
+</head>
+<body>
+
+  <% users.forEach(user => { %>
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <h2>Hi, <%= user.name %></h2>
+      <button class="delete-btn" data-id="<%= user._id %>"
+      style="background-color: red; color: white; cursor: pointer;">
+      Delete
+    </button>
+
+    </div>
+
+    <p>You have successfully logged in with <strong><%= user.email %></strong></p>
+    <p>Welcome to <strong><%= user.city %></strong></p>
+
+    <h3>Skills:</h3>
+    <ul>
+      <% user.skills.forEach(item => { %>
+        <% if (item === 'HTML') { %>
+          <li><b><%= item %></b></li>
+        <% } else { %>
+          <li><%= item %></li>
+        <% } %>
+      <% }) %>
+    </ul>
+
+    <hr />
+  <% }) %>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".delete-btn");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const userId = btn.dataset.id;
+
+      try {
+        const res = await fetch("/users/" + userId, {
+          method: "DELETE"
+        });
+
+        const data = await res.json();
+        alert(data.message);
+
+        // Optionally reload page
+        window.location.reload();
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
