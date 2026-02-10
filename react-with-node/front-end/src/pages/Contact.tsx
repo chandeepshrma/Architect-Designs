@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { Box, Container, Typography, TextField, Button, Fade } from '@mui/material';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert(`Message sent! Name: ${formData.name}, Email: ${formData.email}`);
     setFormData({ name: '', email: '', message: '' });

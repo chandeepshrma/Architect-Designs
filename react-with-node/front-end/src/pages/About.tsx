@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Container, Typography, Grid, Fade } from '@mui/material';
 
 const About = () => {
@@ -6,7 +5,7 @@ const About = () => {
     <Box sx={{ py: 10, backgroundColor: '#f5f5f5' }}>
       <Container>
         <Grid container spacing={4} alignItems="center">
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6}}>
             <Fade in={true} timeout={1000}>
               <img
                 src="https://images.unsplash.com/photo-1580584122047-9a2a7d3a3f15?auto=format&fit=crop&w=800&q=80"
@@ -15,7 +14,7 @@ const About = () => {
               />
             </Fade>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6}}>
             <Fade in={true} timeout={1000}>
               <Box>
                 <Typography variant="h4" sx={{ mb: 2 }}>About Us</Typography>

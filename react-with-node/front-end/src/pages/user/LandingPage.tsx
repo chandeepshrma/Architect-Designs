@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, AppBar, Toolbar, Typography, Button, Container, Grid, Card, CardContent, CardMedia } from '@mui/material';
 import { motion } from 'framer-motion';
 
@@ -23,10 +22,12 @@ const LandingPage = () => {
         <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Typography variant="h6" component="div">Architect Designs</Typography>
           <Box>
-            <Button sx={{ color: 'white' }}>Home</Button>
+            <Button sx={{ color: 'white' }}>fgfdh</Button>
             <Button sx={{ color: 'white' }}>Services</Button>
             <Button sx={{ color: 'white' }}>About</Button>
             <Button sx={{ color: 'white' }}>Contact</Button>
+            <Button sx={{ color: 'white' }} variant="contained">Contained</Button>
+
           </Box>
         </Toolbar>
       </AppBar>
@@ -62,7 +63,7 @@ const LandingPage = () => {
         <Typography variant="h4" sx={{ textAlign: 'center', mb: 6 }}>Our Services</Typography>
         <Grid container spacing={4}>
           {services.map((service, index) => (
-            <Grid item key={service.title} xs={12} sm={6} md={3}>
+            <Grid key={service.title} size={{ xs: 12, sm: 6, md: 3 }}>
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -90,7 +91,7 @@ const LandingPage = () => {
       <Box sx={{ py: 10, backgroundColor: '#f5f5f5' }}>
         <Container>
           <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <motion.img
                 src="https://images.unsplash.com/photo-1580584122047-9a2a7d3a3f15?auto=format&fit=crop&w=800&q=80"
                 alt="About Architect"
@@ -101,7 +102,7 @@ const LandingPage = () => {
                 viewport={{ once: true }}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <motion.div
                 initial={{ opacity: 0, x: 100 }}
                 whileInView={{ opacity: 1, x: 0 }}

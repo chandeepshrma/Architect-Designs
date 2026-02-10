@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Container, Grid, Typography, Button, Fade, Slide } from '@mui/material';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import interiorImg from '../assets/images/interior.jpg';
@@ -16,6 +15,8 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import type { NavigationOptions } from 'swiper/types';
+
 
 
 const sliderData = [
@@ -37,8 +38,6 @@ const sliderData = [
   },
 ];
 
-
-
 const bannerBg =
   'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80';
 const servicesBg =
@@ -52,8 +51,8 @@ const services = [
 ];
 
 const Home = () => {
-  const prevRef = useRef(null);
-const nextRef = useRef(null);
+const prevRef = useRef<HTMLButtonElement | null>(null);
+const nextRef = useRef<HTMLButtonElement | null>(null);
   // Banner animation
   const { ref: bannerRef, inView: bannerInView } = useScrollAnimation();
 
@@ -72,7 +71,7 @@ const nextRef = useRef(null);
       >
         <Container>
           <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6}}>
               <Fade in={bannerInView} timeout={1000}>
                 <Box>
                   <Typography variant="h3" sx={{ fontWeight: 'bold', mb: 3 }}>
@@ -102,7 +101,7 @@ const nextRef = useRef(null);
               </Fade>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6}}>
               <Slide direction="up" in={bannerInView} timeout={1200}>
                 <Box
                   component="img"
@@ -135,12 +134,12 @@ const nextRef = useRef(null);
             Our Services
           </Typography>
 
-          {services.map((service, index) => {
-            const { ref, inView } = useScrollAnimation();
+          {services.map((service) => {
+            // const { ref, inView } = useScrollAnimation();
 
             return (
               <Grid
-                ref={ref}
+                ref={bannerRef}
                 container
                 spacing={6}
                 alignItems="center"
@@ -148,8 +147,8 @@ const nextRef = useRef(null);
                 sx={{ mb: 10 }}
               >
                 {/* Text */}
-                <Grid item xs={12} md={6}>
-                  <Fade in={inView} timeout={1200}>
+                <Grid size={{ xs: 12, md: 6}}>
+                  <Fade in={bannerInView} timeout={1200}>
                     <Box>
                       <Typography variant="h4" sx={{ mb: 2 }}>
                         <Box component="span" sx={{ color: '#ff6f61' }}>
@@ -177,8 +176,8 @@ const nextRef = useRef(null);
                 </Grid>
 
                 {/* Image */}
-                <Grid item xs={12} md={6}>
-                  <Slide direction="up" in={inView} timeout={1100}>
+                <Grid size={{ xs: 12, md: 6}}>
+                  <Slide direction="up" in={bannerInView} timeout={1100}>
                     <Box
                       component="img"
                       src={service.img}
@@ -259,13 +258,15 @@ const nextRef = useRef(null);
       slidesPerView={1}
       autoplay={{ delay: 3000, disableOnInteraction: false }}
       pagination={{ clickable: true }}
-      navigation={{
-        prevEl: prevRef.current,
-        nextEl: nextRef.current,
-      }}
+      // navigation={{
+      //   prevEl: prevRef.current,
+      //   nextEl: nextRef.current,
+      // }}
       onBeforeInit={(swiper) => {
-        swiper.params.navigation.prevEl = prevRef.current;
-        swiper.params.navigation.nextEl = nextRef.current;
+        if(swiper.params.navigation){
+          (swiper.params.navigation as NavigationOptions).prevEl = prevRef.current;
+          (swiper.params.navigation as NavigationOptions).nextEl = nextRef.current;
+        }
       }}
       breakpoints={{
         640: { slidesPerView: 1 },
@@ -324,7 +325,7 @@ const nextRef = useRef(null);
   <Container>
     <Grid container spacing={6} alignItems="center">
       {/* LEFT CONTENT */}
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6}}>
         <Typography
           variant="h4"
           sx={{ fontWeight: 'bold', mb: 3 }}
@@ -352,7 +353,7 @@ const nextRef = useRef(null);
       </Grid>
 
       {/* RIGHT FORM */}
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6}}>
         <Box
           sx={{
             backgroundColor: 'rgba(255,255,255,0.08)',
@@ -362,7 +363,7 @@ const nextRef = useRef(null);
           }}
         >
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, md: 6}}>
               <TextField
                 fullWidth
                 placeholder="Your Name"
@@ -371,7 +372,7 @@ const nextRef = useRef(null);
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, md: 6}}>
               <TextField
                 fullWidth
                 placeholder="Your Email"
@@ -380,7 +381,7 @@ const nextRef = useRef(null);
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <TextField
                 fullWidth
                 placeholder="Your Message"
@@ -391,7 +392,7 @@ const nextRef = useRef(null);
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <Button
                 fullWidth
                 variant="contained"

@@ -1,6 +1,6 @@
 import { Grid } from '@mui/material';
 import ResponsiveAppBar from '../shared/AppBar';
-import LandingPage from '../user/LandingPage.jsx';
+import LandingPage from '../user/LandingPage.js';
 
 export const UserLayout = () => {
     return (
